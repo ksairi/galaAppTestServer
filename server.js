@@ -35,6 +35,7 @@ app.post('/register', (req, res) => {
     response.data.userData.newMember.freeEntryCode = "CodigoPromo 1234"
     response.data.timeTable = getTimeTableData()
     response.data.routines = getRoutinesData()
+    response.data.notifications = getNotificationsData()
   }
   res.send(response)
 })
@@ -60,6 +61,7 @@ app.post('/login', (req, res) => {
     response.data.userData = {name:"Mariano Ksairi"}
     response.data.timeTable = getTimeTableData()
     response.data.routines = getRoutinesData()
+    response.data.notifications = getNotificationsData()
   }
     else{
       response.status = STATUS_ERROR
@@ -200,7 +202,7 @@ function getTimeTableData() {
   )
 }
 
-function getRoutinesData() {
+function getRoutinesData(){
   return(
     [{key:1, description:"Rutina Principiante", isActive:false, dateFrom:"23/04/2016", 
       dateTo:"23/05/2016", professor:"Ariel Dominguez", 
@@ -214,6 +216,14 @@ function getRoutinesData() {
         {type:"Brazos", series:7, repetitions:4, minutes:1}, 
         {type:"Piernas", series:8, repetitions:5, minutes:2}]
       }
+    ]
+  )
+}
+
+function getNotificationsData(){
+  return (
+    [ {key:1, title:"Un mes gratis trayendo un amigo", body:"Trae un amigo y disfruta un mes gratis de GALA"},
+      {key:2, title:"Una semana gratis si cumplis en Febrero", body:"Veni a GALA y mostranos tu DNI y entras gratis por una semana!"}
     ]
   )
 }
