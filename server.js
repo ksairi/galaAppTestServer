@@ -50,6 +50,7 @@ app.post('/login', (req, res) => {
   
   if (userId == 32552566 && password == "ksairi123") {
     response.status = STATUS_OK
+    response.data = {name:"Mariano Ksairi"}
   }
     else{
       response.status = STATUS_ERROR
