@@ -29,6 +29,7 @@ app.post('/register', (req, res) => {
   response = checkPassword(response, password)
   if(!response.status){
     response.status = STATUS_OK
+    response.data = {name:"Mariano Ksairi"}
   }
   res.send(response)
 })
