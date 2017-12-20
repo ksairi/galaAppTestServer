@@ -29,7 +29,9 @@ app.post('/register', (req, res) => {
   response = checkPassword(response, password)
   if(!response.status){
     response.status = STATUS_OK
-    response.data = {name:"Mariano Ksairi"}
+    response.data.user = {name:"Mariano Ksairi"}
+    response.data.timeTable = getTimeTableData()
+
   }
   res.send(response)
 })
@@ -46,12 +48,14 @@ app.post('/login', (req, res) => {
   response = checkHash(response, hash)
   if(response.status) {
     res.send(response)
+    response.data.timeTable = getTimeTableData()
     return
   }
   
-  if (userId == 32552566 && password == "ksairi123") {
+  if (userId == "32552566" && password == "ksairi123") {
     response.status = STATUS_OK
-    response.data = {name:"Mariano Ksairi"}
+    response.data.user = {name:"Mariano Ksairi"}
+    response.data.timeTable = getTimeTableData()
   }
     else{
       response.status = STATUS_ERROR
@@ -98,6 +102,54 @@ function checkPassword(response, password) {
     response.message = "La contraseña debe tener al menos 5 caracteres"
   }
   return response
+}
+
+function getTimeTableData() {
+  return(
+    [{"venue":"Salon 1", 
+      "rows":[
+              {"time":"08:00", 
+              "classes":[{"monday":"entren func"}, {"tuesday":null}, {"wednesday":"entren func"},
+                  {"thursday":null}, {"friday":"entren func"}
+                ]
+              },
+              {"time":"09:00", 
+              "classes":[{"monday":null}, {"tuesday":null}, {"wednesday":"entren func"},
+                  {"thursday":null}, {"friday":null}
+                ]
+              }
+            ]
+      },
+      {"venue":"Salon 2", 
+        "rows":[
+          {"time":"08:00", 
+          "classes":[{"monday":"power local"}, {"tuesday":"aero local"}, {"wednesday":null},
+              {"thursday":null}, {"friday":null}
+            ]
+          },
+          {"time":"09:00", 
+          "classes":[{"monday":"ritmos latinos"}, {"tuesday":"fit combat"}, {"wednesday":null},
+              {"thursday":null}, {"friday":null}
+            ]
+          }
+        ]
+      },
+      {"venue":"Spinning", 
+        "rows":[
+          {"time":"08:00", 
+          "classes":[{"monday":true}, {"tuesday":false}, {"wednesday":false},
+              {"thursday":true}, {"friday":false}
+            ]
+          },
+          {"time":"09:00", 
+          "classes":[{"monday":false}, {"tuesday":false}, {"wednesday":false},
+              {"thursday":true}, {"friday":true}
+            ]
+          }
+        ]
+      }
+    ]
+  )
 }
 
 app.listen(3000, () => console.log('Example app listening on port 3000!'))
