@@ -52,7 +52,7 @@ app.post('/login', (req, res) => {
     return
   }
   
-  if (userId == "32552566" && password == "ksairi123") {
+  if (userId == "12" && password == "12") {
     response.status = STATUS_OK
     response.data.user = {name:"Mariano Ksairi"}
     response.data.timeTable = getTimeTableData()
@@ -109,13 +109,13 @@ function getTimeTableData() {
     [{"venue":"Salon 1", 
       "rows":[
               {"time":"08:00", 
-              "classes":[{"monday":"entren func"}, {"tuesday":null}, {"wednesday":"entren func"},
-                  {"thursday":null}, {"friday":"entren func"}
+              "classes":["entren func", null, "entren func",
+                  null, "entren func", null
                 ]
               },
               {"time":"09:00", 
-              "classes":[{"monday":null}, {"tuesday":null}, {"wednesday":"entren func"},
-                  {"thursday":null}, {"friday":null}
+              "classes":[null, null, "entren func",
+                  null, null, "entren func"
                 ]
               }
             ]
@@ -123,13 +123,13 @@ function getTimeTableData() {
       {"venue":"Salon 2", 
         "rows":[
           {"time":"08:00", 
-          "classes":[{"monday":"power local"}, {"tuesday":"aero local"}, {"wednesday":null},
-              {"thursday":null}, {"friday":null}
+          "classes":["power local", "aero local", null,
+              null, null, "aero local"
             ]
           },
           {"time":"09:00", 
-          "classes":[{"monday":"ritmos latinos"}, {"tuesday":"fit combat"}, {"wednesday":null},
-              {"thursday":null}, {"friday":null}
+          "classes":["ritmos latinos", "fit combat", null,
+              null, null, null
             ]
           }
         ]
@@ -137,14 +137,13 @@ function getTimeTableData() {
       {"venue":"Spinning", 
         "rows":[
           {"time":"08:00", 
-          "classes":[{"monday":true}, {"tuesday":false}, {"wednesday":false},
-              {"thursday":true}, {"friday":false}
+          "classes":[true, false, false,
+              true, false, false
             ]
           },
           {"time":"09:00", 
-          "classes":[{"monday":false}, {"tuesday":false}, {"wednesday":false},
-              {"thursday":true}, {"friday":true}
-            ]
+          "classes":[false, false, false,
+              true, true, false]
           }
         ]
       }
