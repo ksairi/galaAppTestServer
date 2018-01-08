@@ -88,6 +88,30 @@ app.post('/resetPassword', (req, res) => {
   res.send(response)
 })
 
+app.post('/sendComments', (req, res) => {
+  var response = {status:"", message:"", data:{}}
+  const parameters = req.body
+      , hash = parameters.hash
+      , userId = parameters.userId
+      , comment = parameters.comments
+
+  console.log("hash:" + hash, "userId:" + userId, "comments:", comment)
+  
+  response = checkHash(response, hash)
+
+  if(response.status) {
+    res.send(response)
+    return
+  }
+
+  response = checkComment(response, comment)
+  if(!response.status){
+    response.status = STATUS_OK
+  }
+  
+  res.send(response)
+})
+
 function checkHash(response, hash) {
   if(HASH != hash){
     response.status = STATUS_ERROR
@@ -100,6 +124,14 @@ function checkPassword(response, password) {
   if(password.length < 5){
     response.status = STATUS_ERROR
     response.message = "La contraseña debe tener al menos 5 caracteres"
+  }
+  return response
+}
+
+function checkComment(response, comment){
+  if(!comment || comment.length == 0){
+    response.status = STATUS_ERROR
+    response.message = "Comentario inválido"
   }
   return response
 }
@@ -142,6 +174,19 @@ function getTimeTableData() {
             ]
           },
           {"time":"09:00", 
+          "classes":["", "", "",
+              "x", "x", ""]
+          }
+        ]
+      },
+      {"venue":"Kung Fu", 
+        "rows":[
+          {"time":"11:00", 
+          "classes":["x", "", "",
+              "x", "", ""
+            ]
+          },
+          {"time":"15:00", 
           "classes":["", "", "",
               "x", "x", ""]
           }
