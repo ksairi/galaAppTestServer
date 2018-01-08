@@ -137,13 +137,13 @@ function getTimeTableData() {
       {"venue":"Spinning", 
         "rows":[
           {"time":"08:00", 
-          "classes":[true, false, false,
-              true, false, false
+          "classes":["x", "", "",
+              "x", "", ""
             ]
           },
           {"time":"09:00", 
-          "classes":[false, false, false,
-              true, true, false]
+          "classes":["", "", "",
+              "x", "x", ""]
           }
         ]
       }
