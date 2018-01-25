@@ -31,6 +31,7 @@ app.post('/register', (req, res) => {
     response.status = STATUS_OK
     response.data.user = {name:"Mariano Ksairi"}
     response.data.timeTable = getTimeTableData()
+    response.data.isNewMember = true
 
   }
   res.send(response)
@@ -48,7 +49,6 @@ app.post('/login', (req, res) => {
   response = checkHash(response, hash)
   if(response.status) {
     res.send(response)
-    response.data.timeTable = getTimeTableData()
     return
   }
   
@@ -56,6 +56,7 @@ app.post('/login', (req, res) => {
     response.status = STATUS_OK
     response.data.user = {name:"Mariano Ksairi"}
     response.data.timeTable = getTimeTableData()
+    response.data.isNewMember = false
   }
     else{
       response.status = STATUS_ERROR
