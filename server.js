@@ -31,7 +31,8 @@ app.post('/register', (req, res) => {
     response.status = STATUS_OK
     response.data.user = {name:"Mariano Ksairi"}
     response.data.timeTable = getTimeTableData()
-    response.data.isNewMember = true
+    response.data.newMember = {}
+    response.data.newMember.freeEntryCode = "CodigoPromo 1234"
 
   }
   res.send(response)
@@ -56,7 +57,6 @@ app.post('/login', (req, res) => {
     response.status = STATUS_OK
     response.data.user = {name:"Mariano Ksairi"}
     response.data.timeTable = getTimeTableData()
-    response.data.isNewMember = false
   }
     else{
       response.status = STATUS_ERROR
