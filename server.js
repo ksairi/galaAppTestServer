@@ -17,8 +17,9 @@ app.post('/register', (req, res) => {
       , fullName = parameters.fullName
       , userId = parameters.userId
       , password = parameters.password
+      , token = parameters.token
 
-  console.log("hash:" + hash,"fullName:" + fullName, "userId:" + userId, "password:", password)
+  console.log("hash:" + hash,"fullName:" + fullName, "userId:" + userId, "password:", password, "token:", token)
   
   response = checkHash(response, hash)
   if(response.status) {
@@ -29,11 +30,11 @@ app.post('/register', (req, res) => {
   response = checkPassword(response, password)
   if(!response.status){
     response.status = STATUS_OK
-    response.data.user = {name:"Mariano Ksairi"}
+    response.data.userData = {name:"Mariano Ksairi"}
+    response.data.userData.newMember = {}
+    response.data.userData.newMember.freeEntryCode = "CodigoPromo 1234"
     response.data.timeTable = getTimeTableData()
-    response.data.newMember = {}
-    response.data.newMember.freeEntryCode = "CodigoPromo 1234"
-
+    response.data.routines = getRoutinesData()
   }
   res.send(response)
 })
@@ -44,8 +45,9 @@ app.post('/login', (req, res) => {
         , hash = parameters.hash
         , userId = parameters.userId
         , password = parameters.password
+        , token = parameters.token
 
-  console.log("hash:" + hash, "userId:" + userId, "password:", password)
+  console.log("hash:" + hash, "userId:" + userId, "password:", password, "token:", token)
 
   response = checkHash(response, hash)
   if(response.status) {
@@ -55,8 +57,9 @@ app.post('/login', (req, res) => {
   
   if (userId == "12" && password == "12") {
     response.status = STATUS_OK
-    response.data.user = {name:"Mariano Ksairi"}
+    response.data.userData = {name:"Mariano Ksairi"}
     response.data.timeTable = getTimeTableData()
+    response.data.routines = getRoutinesData()
   }
     else{
       response.status = STATUS_ERROR
@@ -192,6 +195,24 @@ function getTimeTableData() {
               "x", "x", ""]
           }
         ]
+      }
+    ]
+  )
+}
+
+function getRoutinesData() {
+  return(
+    [{key:1, description:"Rutina Principiante", isActive:false, dateFrom:"23/04/2016", 
+      dateTo:"23/05/2016", professor:"Ariel Dominguez", 
+      exercises:[
+        {type:"Brazos", series:3, repetitions:4, minutes:1}, 
+        {type:"Piernas", series:4, repetitions:5, minutes:2}]
+      },
+      {key:2, description:"Rutina Avanzado", isActive:true, dateFrom:"23/04/2018", 
+      dateTo:"23/05/2018", professor:"Ariel Fernandez", 
+      exercises:[
+        {type:"Brazos", series:7, repetitions:4, minutes:1}, 
+        {type:"Piernas", series:8, repetitions:5, minutes:2}]
       }
     ]
   )
