@@ -207,14 +207,15 @@ function getRoutinesData(){
     [{key:1, description:"Rutina Principiante", isActive:false, dateFrom:"23/04/2016", 
       dateTo:"23/05/2016", professor:"Ariel Dominguez", 
       exercises:[
-        {type:"Brazos", series:3, repetitions:4, minutes:1}, 
-        {type:"Piernas", series:4, repetitions:5, minutes:2}]
+        {name:"Triceps", order:1, type:2, series:null, repetitions:null, minutes:1}, 
+        {name:"Biceps", order:2, type:1, series:3, repetitions:2, minutes:null}]
       },
       {key:2, description:"Rutina Avanzado", isActive:true, dateFrom:"23/04/2018", 
       dateTo:"23/05/2018", professor:"Ariel Fernandez", 
       exercises:[
-        {type:"Brazos", series:7, repetitions:4, minutes:1}, 
-        {type:"Piernas", series:8, repetitions:5, minutes:2}]
+        {name:"Triceps", order:1, type:1, series:7, repetitions:4, minutes:null}, 
+        {name:"Gluteos", order:2, type:2, series:null, repetitions:null, minutes:3},
+        {name:"Cinta", order:3, type:2, series:null, repetitions:null, minutes:20}]
       }
     ]
   )
