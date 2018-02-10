@@ -118,6 +118,27 @@ app.post('/sendComments', (req, res) => {
   res.send(response)
 })
 
+app.post('/hasReadNotifications', (req, res) => {
+  var response = {status:"", message:"", data:{}}
+  const parameters = req.body
+      , hash = parameters.hash
+      , userId = parameters.userId
+      , notificationId = parameters.notificationId
+
+  console.log("hash:" + hash, "userId:" + userId, "notificationId:", notificationId)
+  
+  response = checkHash(response, hash)
+
+  if(response.status) {
+    res.send(response)
+    return
+  }
+  
+  response.status = STATUS_OK
+  
+  res.send(response)
+})
+
 function checkHash(response, hash) {
   if(HASH != hash){
     response.status = STATUS_ERROR
@@ -223,8 +244,8 @@ function getRoutinesData(){
 
 function getNotificationsData(){
   return (
-    [ {key:1, title:"Un mes gratis trayendo un amigo", body:"Trae un amigo y disfruta un mes gratis de GALA"},
-      {key:2, title:"Una semana gratis si cumplis en Febrero", body:"Veni a GALA y mostranos tu DNI y entras gratis por una semana!"}
+    [ {key:1, title:"Un mes gratis trayendo un amigo", body:"Trae un amigo y disfruta un mes gratis de GALA", unRead:true, data:{}},
+      {key:2, title:"Una semana gratis si cumplis en Febrero", body:"Veni a GALA y mostranos tu DNI y entras gratis por una semana!", data:{}}
     ]
   )
 }
