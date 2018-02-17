@@ -118,14 +118,35 @@ app.post('/sendComments', (req, res) => {
   res.send(response)
 })
 
-app.post('/hasReadNotifications', (req, res) => {
+app.post('/hasReadNotification', (req, res) => {
   var response = {status:"", message:"", data:{}}
   const parameters = req.body
       , hash = parameters.hash
       , userId = parameters.userId
       , notificationId = parameters.notificationId
 
-  console.log("hash:" + hash, "userId:" + userId, "notificationId:", notificationId)
+  console.log("function:hasReadNotification", "hash:" + hash, "userId:" + userId, "notificationId:", notificationId)
+  
+  response = checkHash(response, hash)
+
+  if(response.status) {
+    res.send(response)
+    return
+  }
+  
+  response.status = STATUS_OK
+  
+  res.send(response)
+})
+
+app.post('/hasReceivedNotification', (req, res) => {
+  var response = {status:"", message:"", data:{}}
+  const parameters = req.body
+      , hash = parameters.hash
+      , userId = parameters.userId
+      , notificationId = parameters.notificationId
+
+  console.log("function:hasReceivedNotification", "hash:" + hash, "userId:" + userId, "notificationId:", notificationId)
   
   response = checkHash(response, hash)
 
