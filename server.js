@@ -33,7 +33,7 @@ app.post('/register', (req, res) => {
     response.data.userData = {name:"Mariano Ksairi"}
     response.data.userData.newMember = {}
     response.data.userData.newMember.freeEntryCode = "CodigoPromo 1234"
-    response.data.timeTable = getTimeTableData()
+    response.data.timetable = getTimeTableData()
     response.data.routines = getRoutinesData()
     response.data.notifications = getNotificationsData()
   }
@@ -59,7 +59,7 @@ app.post('/login', (req, res) => {
   if (userId == "12" && password == "12") {
     response.status = STATUS_OK
     response.data.userData = {name:"Mariano Ksairi"}
-    response.data.timeTable = getTimeTableData()
+    response.data.timetable = getTimeTableData()
     response.data.routines = getRoutinesData()
     response.data.notifications = getNotificationsData()
   }
