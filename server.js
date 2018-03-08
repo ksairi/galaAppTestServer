@@ -4,7 +4,7 @@ const express = require('express')
 
 const STATUS_OK = "ok"
     , STATUS_ERROR = "err"
-    , HASH = "##GALA2017##"
+    , TOKEN = 'Bearer ' + Buffer.from('##GALA2018##').toString('base64')
 
 
 app.use(bodyParser.urlencoded({ extended: false }))
@@ -13,15 +13,14 @@ app.use(bodyParser.json())
 app.post('/register', (req, res) => {
   var response = {status:"", message:"", data:{}}
   const parameters = req.body
-      , hash = parameters.hash
       , fullName = parameters.fullName
       , userId = parameters.userId
       , password = parameters.password
-      , token = parameters.token
+      , notificationsToken = parameters.notificationsToken
 
-  console.log("hash:" + hash,"fullName:" + fullName, "userId:" + userId, "password:", password, "token:", token)
+  console.log("token:" + req.get('Authorization'),"fullName:" + fullName, "userId:" + userId, "password:", password, "notificationsToken:", notificationsToken)
   
-  response = checkHash(response, hash)
+  response = checkApiAccessToken(response, req.get('Authorization'))
   if(response.status) {
     res.send(response)
     return
@@ -43,14 +42,13 @@ app.post('/register', (req, res) => {
 app.post('/login', (req, res) => {
   var response = {status:"", message:"", data:{}}
   const parameters = req.body
-        , hash = parameters.hash
         , userId = parameters.userId
         , password = parameters.password
-        , token = parameters.token
+        , notificationsToken = parameters.notificationsToken
 
-  console.log("hash:" + hash, "userId:" + userId, "password:", password, "token:", token)
+  console.log("token:" + req.get('Authorization'), "userId:" + userId, "password:", password, "notificationsToken:", notificationsToken)
 
-  response = checkHash(response, hash)
+  response = checkApiAccessToken(response, req.get('Authorization'))
   if(response.status) {
     res.send(response)
     return
@@ -74,13 +72,12 @@ app.post('/login', (req, res) => {
 app.post('/resetPassword', (req, res) => {
   var response = {status:"", message:"", data:{}}
   const parameters = req.body
-      , hash = parameters.hash
       , userId = parameters.userId
       , password = parameters.password
 
-  console.log("hash:" + hash, "userId:" + userId, "password:", password)
+  console.log("token:" + req.get('Authorization'), "userId:" + userId, "password:", password)
   
-  response = checkHash(response, hash)
+  response = checkApiAccessToken(response, req.get('Authorization'))
 
   if(response.status) {
     res.send(response)
@@ -97,13 +94,12 @@ app.post('/resetPassword', (req, res) => {
 app.post('/sendComments', (req, res) => {
   var response = {status:"", message:"", data:{}}
   const parameters = req.body
-      , hash = parameters.hash
       , userId = parameters.userId
       , comment = parameters.comments
 
-  console.log("hash:" + hash, "userId:" + userId, "comments:", comment)
+  console.log("token:" + req.get('Authorization'), "userId:" + userId, "comments:", comment)
   
-  response = checkHash(response, hash)
+  response = checkApiAccessToken(response, req.get('Authorization'))
 
   if(response.status) {
     res.send(response)
@@ -121,13 +117,12 @@ app.post('/sendComments', (req, res) => {
 app.post('/hasReadNotification', (req, res) => {
   var response = {status:"", message:"", data:{}}
   const parameters = req.body
-      , hash = parameters.hash
       , userId = parameters.userId
       , notificationId = parameters.notificationId
 
-  console.log("function:hasReadNotification", "hash:" + hash, "userId:" + userId, "notificationId:", notificationId)
+  console.log("function:hasReadNotification", "token:" + req.get('Authorization'), "userId:" + userId, "notificationId:", notificationId)
   
-  response = checkHash(response, hash)
+  response = checkApiAccessToken(response, req.get('Authorization'))
 
   if(response.status) {
     res.send(response)
@@ -142,13 +137,12 @@ app.post('/hasReadNotification', (req, res) => {
 app.post('/hasReceivedNotification', (req, res) => {
   var response = {status:"", message:"", data:{}}
   const parameters = req.body
-      , hash = parameters.hash
       , userId = parameters.userId
       , notificationId = parameters.notificationId
 
-  console.log("function:hasReceivedNotification", "hash:" + hash, "userId:" + userId, "notificationId:", notificationId)
+  console.log("function:hasReceivedNotification", "token:" + req.get('Authorization'), "userId:" + userId, "notificationId:", notificationId)
   
-  response = checkHash(response, hash)
+  response = checkApiAccessToken(response, req.get('Authorization'))
 
   if(response.status) {
     res.send(response)
@@ -160,8 +154,8 @@ app.post('/hasReceivedNotification', (req, res) => {
   res.send(response)
 })
 
-function checkHash(response, hash) {
-  if(HASH != hash){
+function checkApiAccessToken(response, token) {
+  if(TOKEN != token){
     response.status = STATUS_ERROR
     response.message = "Cliente inválido"
   }
