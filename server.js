@@ -154,6 +154,26 @@ app.post('/hasReceivedNotification', (req, res) => {
   res.send(response)
 })
 
+app.post('/fetchUserData', (req, res) => {
+  var response = {status:"", message:"", data:{}}
+  const parameters = req.body
+      , userId = parameters.userId
+
+  console.log('function:fetchUserData, userId: ' + userId)
+  response = checkApiAccessToken(response, req.get('Authorization'))
+
+  if(response.status) {
+    res.send(response)
+    return
+  }
+  
+  response.status = STATUS_OK
+  response.data.notifications = getNotificationsData()
+  response.data.routines = getRoutinesData()
+  response.data.timetable = getTimeTableData()
+  res.send(response)
+})
+
 function checkApiAccessToken(response, token) {
   if(TOKEN != token){
     response.status = STATUS_ERROR
