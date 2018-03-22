@@ -114,33 +114,14 @@ app.post('/sendComments', (req, res) => {
   res.send(response)
 })
 
-app.post('/hasReadNotification', (req, res) => {
+app.post('/syncLocalStorage', (req, res) => {
   var response = {status:"", message:"", data:{}}
   const parameters = req.body
       , userId = parameters.userId
-      , notificationId = parameters.notificationId
+      , readNotificationsKeys = parameters.readNotificationsKeys
+      , receivedNotificationsKeys = parameters.receivedNotificationsKeys
 
-  console.log("function:hasReadNotification", "token:" + req.get('Authorization'), "userId:" + userId, "notificationId:", notificationId)
-  
-  response = checkApiAccessToken(response, req.get('Authorization'))
-
-  if(response.status) {
-    res.send(response)
-    return
-  }
-  
-  response.status = STATUS_OK
-  
-  res.send(response)
-})
-
-app.post('/hasReceivedNotification', (req, res) => {
-  var response = {status:"", message:"", data:{}}
-  const parameters = req.body
-      , userId = parameters.userId
-      , notificationId = parameters.notificationId
-
-  console.log("function:hasReceivedNotification", "token:" + req.get('Authorization'), "userId:" + userId, "notificationId:", notificationId)
+  console.log("function:syncLocalStorage", "token:", req.get('Authorization'), "userId:", userId, "readNotificationsKeys:", readNotificationsKeys, "receivedNotificationsKeys:", receivedNotificationsKeys)
   
   response = checkApiAccessToken(response, req.get('Authorization'))
 
