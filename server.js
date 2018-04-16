@@ -30,9 +30,8 @@ app.post('/register', (req, res) => {
   if(!response.status){
     response.status = STATUS_OK
     response.data.userData = {name:"Mariano Ksairi"}
-    response.data.userData.newMember = {}
-    response.data.userData.newMember.id = 1
-    response.data.userData.newMember.freeEntryCode = "CodigoPromo 1234"
+    response.data.newMemberData = {}
+    response.data.newMemberData.freeEntryCode = "CodigoPromo 1234"
     response.data.timetable = getTimeTableData()
     response.data.routines = getRoutinesData()
     response.data.notifications = getNotificationsData()
