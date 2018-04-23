@@ -244,15 +244,15 @@ function getRoutinesData(){
     [{key:1, description:"Rutina Principiante", isActive:false, dateFrom:"23/04/2016", 
       dateTo:"23/05/2016", professor:"Ariel Dominguez", 
       exercises:[
-        {name:"Triceps", order:1, type:2, series:null, repetitions:null, minutes:1}, 
-        {name:"Biceps", order:2, type:1, series:3, repetitions:2, minutes:null}]
+        {name:"Triceps", order:1, type:2, series:null, repetitions:null, minutes:1, descripcion:'descripcion 1 descripcion 1 descripcion 1 descripcion 1'}, 
+        {name:"Biceps", order:2, type:1, series:3, repetitions:2, minutes:null, descripcion:'descripcion 2 descripcion 2 descripcion 2 descripcion 2'}]
       },
       {key:2, description:"Rutina Avanzado", isActive:true, dateFrom:"23/04/2018", 
       dateTo:"23/05/2018", professor:"Ariel Fernandez", 
       exercises:[
-        {name:"Triceps", order:1, type:1, series:7, repetitions:4, minutes:null}, 
-        {name:"Gluteos", order:2, type:2, series:null, repetitions:null, minutes:3},
-        {name:"Cinta", order:3, type:2, series:null, repetitions:null, minutes:20}]
+        {name:"Triceps", order:1, type:1, series:7, repetitions:4, minutes:null, descripcion:'descripcion 3 descripcion 3 descripcion 3 descripcion 3'}, 
+        {name:"Gluteos", order:2, type:2, series:null, repetitions:null, minutes:3, descripcion:'descripcion 4 descripcion 4 descripcion 4 descripcion 4'},
+        {name:"Cinta", order:3, type:2, series:null, repetitions:null, minutes:20, descripcion:'descripcion 5 descripcion 5 descripcion 5 descripcion 5'}]
       }
     ]
   )
