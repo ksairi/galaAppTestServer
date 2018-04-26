@@ -44,9 +44,8 @@ app.post('/login', (req, res) => {
   const parameters = req.body
         , userId = parameters.userId
         , password = parameters.password
-        , notificationsToken = parameters.notificationsToken
 
-  console.log("token:" + req.get('Authorization'), "userId:" + userId, "password:", password, "notificationsToken:", notificationsToken)
+  console.log("token:" + req.get('Authorization'), "userId:" + userId, "password:", password)
 
   response = checkApiAccessToken(response, req.get('Authorization'))
   if(response.status) {
