@@ -1,268 +1,299 @@
-const express = require('express')
-    , bodyParser = require("body-parser")
-    , app = express()
+const express = require("express"),
+	bodyParser = require("body-parser"),
+	app = express();
 
-const STATUS_OK = "ok"
-    , STATUS_ERROR = "err"
-    , TOKEN = 'Bearer ' + Buffer.from('##GALA2018##').toString('base64')
+const STATUS_OK = "ok",
+	STATUS_ERROR = "err",
+	TOKEN = "Bearer " + Buffer.from("##GALA2018##").toString("base64");
 
+app.use(bodyParser.urlencoded({ extended: false }));
+app.use(bodyParser.json());
 
-app.use(bodyParser.urlencoded({ extended: false }))
-app.use(bodyParser.json())
+app.post("/register", (req, res) => {
+	var response = { status: "", message: "", data: {} };
+	const parameters = req.body,
+		fullName = parameters.fullName,
+		userId = parameters.userId,
+		password = parameters.password,
+		notificationsToken = parameters.notificationsToken;
 
-app.post('/register', (req, res) => {
-  var response = {status:"", message:"", data:{}}
-  const parameters = req.body
-      , fullName = parameters.fullName
-      , userId = parameters.userId
-      , password = parameters.password
-      , notificationsToken = parameters.notificationsToken
+	console.log(
+		"token:" + req.get("Authorization"),
+		"fullName:" + fullName,
+		"userId:" + userId,
+		"password:",
+		password,
+		"notificationsToken:",
+		notificationsToken
+	);
 
-  console.log("token:" + req.get('Authorization'),"fullName:" + fullName, "userId:" + userId, "password:", password, "notificationsToken:", notificationsToken)
-  
-  response = checkApiAccessToken(response, req.get('Authorization'))
-  if(response.status) {
-    res.send(response)
-    return
-  }
+	response = checkApiAccessToken(response, req.get("Authorization"));
+	if (response.status) {
+		res.send(response);
+		return;
+	}
 
-  response = checkPassword(response, password)
-  if(!response.status){
-    response.status = STATUS_OK
-    response.data.userData = {name:"Mariano Ksairi"}
-    response.data.newMemberData = {}
-    response.data.newMemberData.freeEntryCode = "CodigoPromo 1234"
-    response.data.timetable = getTimeTableData()
-    response.data.routines = getRoutinesData()
-    response.data.notifications = getNotificationsData()
-  }
-  res.send(response)
-})
+	response = checkPassword(response, password);
+	if (!response.status) {
+		response.status = STATUS_OK;
+		response.data.userData = { name: "Mariano Ksairi" };
+		response.data.newMemberData = {};
+		response.data.newMemberData.freeEntryCode = "CodigoPromo 1234";
+		response.data.routines = getRoutinesData();
+		response.data.notifications = getNotificationsData();
+	}
+	res.send(response);
+});
 
-app.post('/login', (req, res) => {
-  var response = {status:"", message:"", data:{}}
-  const parameters = req.body
-        , userId = parameters.userId
-        , password = parameters.password
+app.post("/login", (req, res) => {
+	var response = { status: "", message: "", data: {} };
+	const parameters = req.body,
+		userId = parameters.userId,
+		password = parameters.password;
 
-  console.log("token:" + req.get('Authorization'), "userId:" + userId, "password:", password)
+	console.log(
+		"token:" + req.get("Authorization"),
+		"userId:" + userId,
+		"password:",
+		password
+	);
 
-  response = checkApiAccessToken(response, req.get('Authorization'))
-  if(response.status) {
-    res.send(response)
-    return
-  }
-  
-  if (userId == "12" && password == "12") {
-    response.status = STATUS_OK
-    response.data.userData = {name:"Mariano Ksairi"}
-    response.data.timetable = getTimeTableData()
-    response.data.routines = getRoutinesData()
-    response.data.notifications = getNotificationsData()
-  }
-    else{
-      response.status = STATUS_ERROR
-      response.message = "Usuario inválido"
-    }
-  
-  res.send(response)
-})
+	response = checkApiAccessToken(response, req.get("Authorization"));
+	if (response.status) {
+		res.send(response);
+		return;
+	}
 
-app.post('/resetPassword', (req, res) => {
-  var response = {status:"", message:"", data:{}}
-  const parameters = req.body
-      , userId = parameters.userId
-      , password = parameters.password
+	if (userId == "12" && password == "12") {
+		response.status = STATUS_OK;
+		response.data.userData = { name: "Mariano Ksairi" };
+		response.data.routines = getRoutinesData();
+		response.data.notifications = getNotificationsData();
+	} else {
+		response.status = STATUS_ERROR;
+		response.message = "Usuario inválido";
+	}
 
-  console.log("token:" + req.get('Authorization'), "userId:" + userId, "password:", password)
-  
-  response = checkApiAccessToken(response, req.get('Authorization'))
+	res.send(response);
+});
 
-  if(response.status) {
-    res.send(response)
-    return
-  }
+app.post("/resetPassword", (req, res) => {
+	var response = { status: "", message: "", data: {} };
+	const parameters = req.body,
+		userId = parameters.userId,
+		password = parameters.password;
 
-  response = checkPassword(response, password)
-  if(!response.status){
-    response.status = STATUS_OK
-  }
-  res.send(response)
-})
+	console.log(
+		"token:" + req.get("Authorization"),
+		"userId:" + userId,
+		"password:",
+		password
+	);
 
-app.post('/sendComments', (req, res) => {
-  var response = {status:"", message:"", data:{}}
-  const parameters = req.body
-      , userId = parameters.userId
-      , comment = parameters.comments
+	response = checkApiAccessToken(response, req.get("Authorization"));
 
-  console.log("token:" + req.get('Authorization'), "userId:" + userId, "comments:", comment)
-  
-  response = checkApiAccessToken(response, req.get('Authorization'))
+	if (response.status) {
+		res.send(response);
+		return;
+	}
 
-  if(response.status) {
-    res.send(response)
-    return
-  }
+	response = checkPassword(response, password);
+	if (!response.status) {
+		response.status = STATUS_OK;
+	}
+	res.send(response);
+});
 
-  response = checkComment(response, comment)
-  if(!response.status){
-    response.status = STATUS_OK
-  }
-  
-  res.send(response)
-})
+app.post("/sendComments", (req, res) => {
+	var response = { status: "", message: "", data: {} };
+	const parameters = req.body,
+		userId = parameters.userId,
+		comment = parameters.comments;
 
-app.post('/syncLocalStorage', (req, res) => {
-  var response = {status:"", message:"", data:{}}
-  const parameters = req.body
-      , userId = parameters.userId
-      , readNotificationsKeys = parameters.readNotificationsKeys
-      , receivedNotificationsKeys = parameters.receivedNotificationsKeys
+	console.log(
+		"token:" + req.get("Authorization"),
+		"userId:" + userId,
+		"comments:",
+		comment
+	);
 
-  console.log("function:syncLocalStorage", "token:", req.get('Authorization'), "userId:", userId, "readNotificationsKeys:", readNotificationsKeys, "receivedNotificationsKeys:", receivedNotificationsKeys)
-  
-  response = checkApiAccessToken(response, req.get('Authorization'))
+	response = checkApiAccessToken(response, req.get("Authorization"));
 
-  if(response.status) {
-    res.send(response)
-    return
-  }
-  
-  response.status = STATUS_OK
-  
-  res.send(response)
-})
+	if (response.status) {
+		res.send(response);
+		return;
+	}
 
-app.post('/fetchUserData', (req, res) => {
-  var response = {status:"", message:"", data:{}}
-  const parameters = req.body
-      , userId = parameters.userId
+	response = checkComment(response, comment);
+	if (!response.status) {
+		response.status = STATUS_OK;
+	}
 
-  console.log('function:fetchUserData, userId: ' + userId)
-  response = checkApiAccessToken(response, req.get('Authorization'))
+	res.send(response);
+});
 
-  if(response.status) {
-    res.send(response)
-    return
-  }
-  
-  response.status = STATUS_OK
-  response.data.notifications = getNotificationsData()
-  response.data.routines = getRoutinesData()
-  response.data.timetable = getTimeTableData()
-  res.send(response)
-})
+app.post("/syncLocalStorage", (req, res) => {
+	var response = { status: "", message: "", data: {} };
+	const parameters = req.body,
+		userId = parameters.userId,
+		readNotificationsKeys = parameters.readNotificationsKeys,
+		receivedNotificationsKeys = parameters.receivedNotificationsKeys;
+
+	console.log(
+		"function:syncLocalStorage",
+		"token:",
+		req.get("Authorization"),
+		"userId:",
+		userId,
+		"readNotificationsKeys:",
+		readNotificationsKeys,
+		"receivedNotificationsKeys:",
+		receivedNotificationsKeys
+	);
+
+	response = checkApiAccessToken(response, req.get("Authorization"));
+
+	if (response.status) {
+		res.send(response);
+		return;
+	}
+
+	response.status = STATUS_OK;
+
+	res.send(response);
+});
+
+app.post("/fetchUserData", (req, res) => {
+	var response = { status: "", message: "", data: {} };
+	const parameters = req.body,
+		userId = parameters.userId;
+
+	console.log("function:fetchUserData, userId: " + userId);
+	response = checkApiAccessToken(response, req.get("Authorization"));
+
+	if (response.status) {
+		res.send(response);
+		return;
+	}
+
+	response.status = STATUS_OK;
+	response.data.notifications = getNotificationsData();
+	response.data.routines = getRoutinesData();
+	res.send(response);
+});
 
 function checkApiAccessToken(response, token) {
-  if(TOKEN != token){
-    response.status = STATUS_ERROR
-    response.message = "Cliente inválido"
-  }
-  return response
+	if (TOKEN != token) {
+		response.status = STATUS_ERROR;
+		response.message = "Cliente inválido";
+	}
+	return response;
 }
 
 function checkPassword(response, password) {
-  if(password.length < 5){
-    response.status = STATUS_ERROR
-    response.message = "La contraseña debe tener al menos 5 caracteres"
-  }
-  return response
+	if (password.length < 5) {
+		response.status = STATUS_ERROR;
+		response.message = "La contraseña debe tener al menos 5 caracteres";
+	}
+	return response;
 }
 
-function checkComment(response, comment){
-  if(!comment || comment.length == 0){
-    response.status = STATUS_ERROR
-    response.message = "Comentario inválido"
-  }
-  return response
+function checkComment(response, comment) {
+	if (!comment || comment.length == 0) {
+		response.status = STATUS_ERROR;
+		response.message = "Comentario inválido";
+	}
+	return response;
 }
 
-function getTimeTableData() {
-  return(
-    [{"venue":"Salon 1", 
-      "rows":[
-              {"time":"08:00", 
-              "classes":["entren func", null, "entren func",
-                  null, "entren func", null
-                ]
-              },
-              {"time":"09:00", 
-              "classes":[null, null, "entren func",
-                  null, null, "entren func"
-                ]
-              }
-            ]
-      },
-      {"venue":"Salon 2", 
-        "rows":[
-          {"time":"08:00", 
-          "classes":["power local", "aero local", null,
-              null, null, "aero local"
-            ]
-          },
-          {"time":"09:00", 
-          "classes":["ritmos latinos", "fit combat", null,
-              null, null, null
-            ]
-          }
-        ]
-      },
-      {"venue":"Spinning", 
-        "rows":[
-          {"time":"08:00", 
-          "classes":["x", "", "",
-              "x", "", ""
-            ]
-          },
-          {"time":"09:00", 
-          "classes":["", "", "",
-              "x", "x", ""]
-          }
-        ]
-      },
-      {"venue":"Kung Fu", 
-        "rows":[
-          {"time":"11:00", 
-          "classes":["x", "", "",
-              "x", "", ""
-            ]
-          },
-          {"time":"15:00", 
-          "classes":["", "", "",
-              "x", "x", ""]
-          }
-        ]
-      }
-    ]
-  )
+function getRoutinesData() {
+	return [
+		{
+			key: 1,
+			description: "Rutina Principiante",
+			isActive: false,
+			dateFrom: "23/04/2016",
+			dateTo: "23/05/2016",
+			professor: "Ariel Dominguez",
+			exercises: [
+				{
+					name: "Triceps",
+					order: 1,
+					type: 2,
+					series: null,
+					repetitions: null,
+					minutes: 1,
+					descripcion: "descripcion 1 descripcion 1 descripcion 1 descripcion 1"
+				},
+				{
+					name: "Biceps",
+					order: 2,
+					type: 1,
+					series: 3,
+					repetitions: 2,
+					minutes: null,
+					descripcion: "descripcion 2 descripcion 2 descripcion 2 descripcion 2"
+				}
+			]
+		},
+		{
+			key: 2,
+			description: "Rutina Avanzado",
+			isActive: true,
+			dateFrom: "23/04/2018",
+			dateTo: "23/05/2018",
+			professor: "Ariel Fernandez",
+			exercises: [
+				{
+					name: "Triceps",
+					order: 1,
+					type: 1,
+					series: 7,
+					repetitions: 4,
+					minutes: null,
+					descripcion: "descripcion 3 descripcion 3 descripcion 3 descripcion 3"
+				},
+				{
+					name: "Gluteos",
+					order: 2,
+					type: 2,
+					series: null,
+					repetitions: null,
+					minutes: 3,
+					descripcion: "descripcion 4 descripcion 4 descripcion 4 descripcion 4"
+				},
+				{
+					name: "Cinta",
+					order: 3,
+					type: 2,
+					series: null,
+					repetitions: null,
+					minutes: 20,
+					descripcion: "descripcion 5 descripcion 5 descripcion 5 descripcion 5"
+				}
+			]
+		}
+	];
 }
 
-function getRoutinesData(){
-  return(
-    [{key:1, description:"Rutina Principiante", isActive:false, dateFrom:"23/04/2016", 
-      dateTo:"23/05/2016", professor:"Ariel Dominguez", 
-      exercises:[
-        {name:"Triceps", order:1, type:2, series:null, repetitions:null, minutes:1, descripcion:'descripcion 1 descripcion 1 descripcion 1 descripcion 1'}, 
-        {name:"Biceps", order:2, type:1, series:3, repetitions:2, minutes:null, descripcion:'descripcion 2 descripcion 2 descripcion 2 descripcion 2'}]
-      },
-      {key:2, description:"Rutina Avanzado", isActive:true, dateFrom:"23/04/2018", 
-      dateTo:"23/05/2018", professor:"Ariel Fernandez", 
-      exercises:[
-        {name:"Triceps", order:1, type:1, series:7, repetitions:4, minutes:null, descripcion:'descripcion 3 descripcion 3 descripcion 3 descripcion 3'}, 
-        {name:"Gluteos", order:2, type:2, series:null, repetitions:null, minutes:3, descripcion:'descripcion 4 descripcion 4 descripcion 4 descripcion 4'},
-        {name:"Cinta", order:3, type:2, series:null, repetitions:null, minutes:20, descripcion:'descripcion 5 descripcion 5 descripcion 5 descripcion 5'}]
-      }
-    ]
-  )
+function getNotificationsData() {
+	return [
+		{
+			key: 1,
+			title: "Un mes gratis trayendo un amigo",
+			body: "Trae un amigo y disfruta un mes gratis de GALA",
+			unRead: true,
+			data: {}
+		},
+		{
+			key: 2,
+			title: "Una semana gratis si cumplis en Febrero",
+			body: "Veni a GALA y mostranos tu DNI y entras gratis por una semana!",
+			data: {}
+		}
+	];
 }
 
-function getNotificationsData(){
-  return (
-    [ {key:1, title:"Un mes gratis trayendo un amigo", body:"Trae un amigo y disfruta un mes gratis de GALA", unRead:true, data:{}},
-      {key:2, title:"Una semana gratis si cumplis en Febrero", body:"Veni a GALA y mostranos tu DNI y entras gratis por una semana!", data:{}}
-    ]
-  )
-}
-
-app.listen(process.env.PORT || 3000, () => console.log('Example app listening on port 3000!'))
+app.listen(process.env.PORT || 3000, () =>
+	console.log("Example app listening on port 3000!")
+);
