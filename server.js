@@ -66,7 +66,11 @@ app.post("/login", (req, res) => {
 
 	if (userId == "12" && password == "12") {
 		response.status = STATUS_OK;
-		response.data.userData = { name: "Mariano Ksairi" };
+		response.data.userData = {
+			name: "Mariano Ksairi",
+			mail: "marianoksairi@gmail.com",
+			phoneNumber: "48253453"
+		};
 		response.data.routines = getRoutinesData();
 		response.data.notifications = getNotificationsData();
 	} else {
