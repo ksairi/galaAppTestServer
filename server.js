@@ -69,7 +69,8 @@ app.post("/login", (req, res) => {
 		response.data.userData = {
 			name: "Mariano Ksairi",
 			mail: "marianoksairi@gmail.com",
-			phoneNumber: "48253453"
+			phoneNumber: "48253453",
+			receivePushNotifications: true
 		};
 		response.data.routines = getRoutinesData();
 		response.data.notifications = getNotificationsData();
