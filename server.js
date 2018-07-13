@@ -109,34 +109,6 @@ app.post("/resetPassword", (req, res) => {
 	res.send(response);
 });
 
-app.post("/sendComments", (req, res) => {
-	var response = { status: "", message: "", data: {} };
-	const parameters = req.body,
-		userId = parameters.userId,
-		comment = parameters.comments;
-
-	console.log(
-		"token:" + req.get("Authorization"),
-		"userId:" + userId,
-		"comments:",
-		comment
-	);
-
-	response = checkApiAccessToken(response, req.get("Authorization"));
-
-	if (response.status) {
-		res.send(response);
-		return;
-	}
-
-	response = checkComment(response, comment);
-	if (!response.status) {
-		response.status = STATUS_OK;
-	}
-
-	res.send(response);
-});
-
 app.post("/syncLocalStorage", (req, res) => {
 	var response = { status: "", message: "", data: {} };
 	const parameters = req.body,
