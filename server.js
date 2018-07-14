@@ -38,7 +38,8 @@ app.post("/register", (req, res) => {
 		response.status = STATUS_OK;
 		response.data.userData = { name: "Mariano Ksairi" };
 		response.data.newMemberData = {};
-		response.data.newMemberData.freeEntryCode = "CodigoPromo 1234";
+		response.data.newMemberData.freeEntryData = {};
+		response.data.newMemberData.freeEntryData.code = "CodigoPromo 1234";
 		response.data.routines = getRoutinesData();
 		response.data.notifications = getNotificationsData();
 	}
