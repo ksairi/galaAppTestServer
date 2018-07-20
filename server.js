@@ -41,7 +41,6 @@ app.post("/register", (req, res) => {
 		response.data.newMemberData.freeEntryData = {};
 		response.data.newMemberData.freeEntryData.code = "CodigoPromo 1234";
 		response.data.routines = getRoutinesData();
-		response.data.notifications = getNotificationsData();
 	}
 	res.send(response);
 });
@@ -74,7 +73,6 @@ app.post("/login", (req, res) => {
 			receivePushNotifications: true
 		};
 		response.data.routines = getRoutinesData();
-		response.data.notifications = getNotificationsData();
 	} else {
 		response.status = STATUS_ERROR;
 		response.message = "Usuario inválido";
@@ -110,37 +108,6 @@ app.post("/resetPassword", (req, res) => {
 	res.send(response);
 });
 
-app.post("/syncLocalStorage", (req, res) => {
-	var response = { status: "", message: "", data: {} };
-	const parameters = req.body,
-		userId = parameters.userId,
-		readNotificationsKeys = parameters.readNotificationsKeys,
-		receivedNotificationsKeys = parameters.receivedNotificationsKeys;
-
-	console.log(
-		"function:syncLocalStorage",
-		"token:",
-		req.get("Authorization"),
-		"userId:",
-		userId,
-		"readNotificationsKeys:",
-		readNotificationsKeys,
-		"receivedNotificationsKeys:",
-		receivedNotificationsKeys
-	);
-
-	response = checkApiAccessToken(response, req.get("Authorization"));
-
-	if (response.status) {
-		res.send(response);
-		return;
-	}
-
-	response.status = STATUS_OK;
-
-	res.send(response);
-});
-
 app.post("/fetchUserData", (req, res) => {
 	var response = { status: "", message: "", data: {} };
 	const parameters = req.body,
@@ -155,7 +122,6 @@ app.post("/fetchUserData", (req, res) => {
 	}
 
 	response.status = STATUS_OK;
-	response.data.notifications = getNotificationsData();
 	response.data.routines = getRoutinesData();
 	res.send(response);
 });
@@ -172,14 +138,6 @@ function checkPassword(response, password) {
 	if (password.length < 5) {
 		response.status = STATUS_ERROR;
 		response.message = "La contraseña debe tener al menos 5 caracteres";
-	}
-	return response;
-}
-
-function checkComment(response, comment) {
-	if (!comment || comment.length == 0) {
-		response.status = STATUS_ERROR;
-		response.message = "Comentario inválido";
 	}
 	return response;
 }
@@ -250,24 +208,6 @@ function getRoutinesData() {
 					descripcion: "descripcion 5 descripcion 5 descripcion 5 descripcion 5"
 				}
 			]
-		}
-	];
-}
-
-function getNotificationsData() {
-	return [
-		{
-			key: 1,
-			title: "Un mes gratis trayendo un amigo",
-			body: "Trae un amigo y disfruta un mes gratis de GALA",
-			unRead: true,
-			data: {}
-		},
-		{
-			key: 2,
-			title: "Una semana gratis si cumplis en Febrero",
-			body: "Veni a GALA y mostranos tu DNI y entras gratis por una semana!",
-			data: {}
 		}
 	];
 }
