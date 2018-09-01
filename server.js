@@ -50,15 +50,13 @@ app.post("/login", (req, res) => {
 	const parameters = req.body,
 		userId = parameters.userId,
 		password = parameters.password;
-		notificationsToken = parameters.notificationsToken;
+	notificationsToken = parameters.notificationsToken;
 
 	console.log(
 		"token:" + req.get("Authorization"),
 		"userId:" + userId,
-		"password:"+
-		password,
-		"notificationsToken:"+
-		notificationsToken
+		"password:" + password,
+		"notificationsToken:" + notificationsToken
 	);
 
 	response = checkApiAccessToken(response, req.get("Authorization"));
@@ -76,6 +74,7 @@ app.post("/login", (req, res) => {
 			receivePushNotifications: true
 		};
 		response.data.routines = getRoutinesData();
+		response.data.hasResetFirstPassword = true;
 	} else {
 		response.status = STATUS_ERROR;
 		response.message = "Usuario inválido";
