@@ -65,14 +65,28 @@ app.post("/login", (req, res) => {
 		return;
 	}
 
-	if (userId == "12" && password == "12") {
+	if (
+		(userId == "12" && password == "12") ||
+		(userId == "11" && password == "11")
+	) {
 		response.status = STATUS_OK;
-		response.data.userData = {
-			name: "Mariano Ksairi",
-			mail: "marianoksairi@gmail.com",
-			phoneNumber: "48253453",
-			receivePushNotifications: true
-		};
+		if (userId == "12" && password == "12") {
+			response.data.userData = {
+				name: "Mariano Ksairi",
+				mail: "marianoksairi@gmail.com",
+				phoneNumber: "48253453",
+				receivePushNotifications: true
+			};
+		}
+		if (userId == "11" && password == "11") {
+			response.status = STATUS_OK;
+			response.data.userData = {
+				name: "Mariano Chahab",
+				mail: "marianochahb@gmail.com",
+				phoneNumber: "49219188",
+				receivePushNotifications: true
+			};
+		}
 		response.data.routines = getRoutinesData();
 		response.data.hasResetFirstPassword = true;
 	} else {
