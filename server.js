@@ -175,7 +175,7 @@ function getRoutinesData() {
 					series: null,
 					repetitions: null,
 					minutes: 1,
-					descripcion: "descripcion 1 descripcion 1 descripcion 1 descripcion 1"
+					descripcion: "Torso firme y codos pegados cuerpo"
 				},
 				{
 					name: "Biceps",
@@ -184,7 +184,8 @@ function getRoutinesData() {
 					series: 3,
 					repetitions: 2,
 					minutes: null,
-					descripcion: "descripcion 2 descripcion 2 descripcion 2 descripcion 2"
+					descripcion:
+						"Pies paralelos y ancho de hombros. Codos pegados al cuerpo"
 				}
 			]
 		},
@@ -203,7 +204,7 @@ function getRoutinesData() {
 					series: 7,
 					repetitions: 4,
 					minutes: null,
-					descripcion: "descripcion 3 descripcion 3 descripcion 3 descripcion 3"
+					descripcion: "Torso firme y codos pegados cuerpo"
 				},
 				{
 					name: "Gluteos",
@@ -212,7 +213,8 @@ function getRoutinesData() {
 					series: null,
 					repetitions: null,
 					minutes: 3,
-					descripcion: "descripcion 4 descripcion 4 descripcion 4 descripcion 4"
+					descripcion:
+						"Pies paralelos y ancho de hombros. Codos pegados al cuerpo"
 				},
 				{
 					name: "Cinta",
