@@ -1,11 +1,12 @@
 const express = require("express"),
 	bodyParser = require("body-parser"),
-	app = express();
+	{ accessToken } = require("./apiAccessToken");
+
+app = express();
 
 const STATUS_OK = "ok",
 	STATUS_ERROR = "err",
-	TOKEN = "Bearer " + Buffer.from("##GALA2018##").toString("base64");
-
+	TOKEN = accessToken;
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
 
