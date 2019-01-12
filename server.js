@@ -19,7 +19,7 @@ app.post("/register", (req, res) => {
 		notificationsToken = parameters.notificationsToken;
 
 	console.log(
-		"token:" + req.get("Authorization"),
+		"token:" + parameters.authorization,
 		"fullName:" + fullName,
 		"userId:" + userId,
 		"password:",
@@ -28,7 +28,7 @@ app.post("/register", (req, res) => {
 		notificationsToken
 	);
 
-	response = checkApiAccessToken(response, req.get("Authorization"));
+	response = checkApiAccessToken(response, parameters.authorization);
 	if (response.status) {
 		res.send(response);
 		return;
@@ -54,13 +54,13 @@ app.post("/login", (req, res) => {
 	notificationsToken = parameters.notificationsToken;
 
 	console.log(
-		"token:" + req.get("Authorization"),
+		"token:" + parameters.authorization,
 		"userId:" + userId,
 		"password:" + password,
 		"notificationsToken:" + notificationsToken
 	);
 
-	response = checkApiAccessToken(response, req.get("Authorization"));
+	response = checkApiAccessToken(response, parameters.authorization);
 	if (response.status) {
 		res.send(response);
 		return;
@@ -105,13 +105,13 @@ app.post("/resetPassword", (req, res) => {
 		password = parameters.password;
 
 	console.log(
-		"token:" + req.get("Authorization"),
+		"token:" + parameters.authorization,
 		"userId:" + userId,
 		"password:",
 		password
 	);
 
-	response = checkApiAccessToken(response, req.get("Authorization"));
+	response = checkApiAccessToken(response, parameters.authorization);
 
 	if (response.status) {
 		res.send(response);
@@ -131,7 +131,7 @@ app.post("/fetchUserData", (req, res) => {
 		userId = parameters.userId;
 
 	console.log("function:fetchUserData, userId: " + userId);
-	response = checkApiAccessToken(response, req.get("Authorization"));
+	response = checkApiAccessToken(response, parameters.authorization);
 
 	if (response.status) {
 		res.send(response);
