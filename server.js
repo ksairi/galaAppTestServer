@@ -168,7 +168,7 @@ function getRoutinesData() {
 			dateFrom: "23/04/2016",
 			dateTo: "23/05/2016",
 			professor: "Ariel Dominguez",
-			exercises: [
+			ejercicios: [
 				{
 					name: "Triceps",
 					order: 1,
@@ -197,7 +197,7 @@ function getRoutinesData() {
 			dateFrom: "23/04/2018",
 			dateTo: "23/05/2018",
 			professor: "Ariel Fernandez",
-			exercises: [
+			ejercicios: [
 				{
 					name: "Triceps",
 					order: 1,
