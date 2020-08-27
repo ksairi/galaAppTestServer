@@ -37,7 +37,8 @@ app.post("/register", (req, res) => {
 	response = checkPassword(response, password);
 	if (!response.status) {
 		response.status = STATUS_OK;
-		response.data.userData = { name: "Mariano Ksairi" };
+		response.data.userData = { name: "Mariano Ksairi", receivePushNotifications: true,
+	};
 		response.data.newMemberData = {};
 		response.data.newMemberData.freeEntryData = {};
 		response.data.newMemberData.freeEntryData.code = "CodigoPromo 1234";
@@ -72,7 +73,7 @@ app.post("/login", (req, res) => {
 			mail: "marianoksairi@gmail.com",
 			phoneNumber: "48253453",
 			receivePushNotifications: true,
-			freePassEndDate:'31/12/2020'
+			freePassEndDate:'28/07/2021'
 		}
 		response.data.routines = getRoutinesData();
 		response.data.hasResetFirstPassword = true;
