@@ -2,4 +2,4 @@
 
 Basic test server for GalaApp
 
-**File 'accessToken.js', with 'accessToken' property exported, should be provided**
+**File 'apiAccessToken.js', with 'accessToken' property exported, should be provided**
