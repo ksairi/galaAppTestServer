@@ -73,7 +73,7 @@ app.post("/login", (req, res) => {
 			mail: "marianoksairi@gmail.com",
 			phoneNumber: "48253453",
 			receivePushNotifications: true,
-			freePassEndDate:'28/07/2021'
+			freePassEndDate:'28/07/2029'
 		}
 		response.data.routines = getRoutinesData();
 		response.data.hasResetFirstPassword = true;
